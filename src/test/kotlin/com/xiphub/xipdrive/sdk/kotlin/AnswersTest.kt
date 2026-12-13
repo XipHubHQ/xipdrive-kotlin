@@ -208,6 +208,26 @@ class AnswersTest {
         }
     }
 
+    @Test
+    fun anErrorStatusKeepsItsBodyOutOfItsMessage() {
+        for (status in listOf(401, 500)) {
+            val thrown = assertThrows<Exception> {
+                answered(status, "<html>signature=example</html>", "text/html") { it.getItem(ID) }
+            }
+            val said = generateSequence<Throwable>(thrown) { it.cause }.joinToString { it.toString() }
+            assertFalse("signature" in said, said)
+        }
+    }
+
+    @Test
+    fun aRedirectThatIsNoDownloadCannotBeRead() {
+        val thrown = assertThrows<SerializationException> {
+            answered(302, "") { it.getItem(ID) }
+        }
+
+        assertEquals("The answer could not be read.", thrown.message)
+    }
+
     private companion object {
         const val ID = "01JCB5K2M3N4P5Q6R7S8T9V0W1"
         const val AT = "2026-11-02T14:05:09.123Z"

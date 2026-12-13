@@ -141,6 +141,19 @@ rewrite "$sources/api/XipDriveApi.kt" -v address="$address" '
   END { exit !(described == 1 && succeeded == 1 && redirected == 1) }
 '
 
+# An error status's message holds its status alone, never its body, which an app's log would keep:
+# XipDrive.refusal reads the API's refusal from the exception's response. A 1xx, or a 3xx that is no
+# download, can't be read.
+rewrite "$sources/api/XipDriveApi.kt" '
+  /throw ServerException[(]"Server error : / { held += sub(/ [$][{]localVarError[.]body[}]"/, "\""); server++ }
+  /^            ResponseType[.](Informational|Redirection) -> throw UnsupportedOperationException[(]/ {
+    sub(/throw UnsupportedOperationException[(].*$/, "throw kotlinx.serialization.SerializationException(\"The answer could not be read.\")")
+    unread++
+  }
+  { print }
+  END { exit !(server > 0 && held == server && unread == 2 * server - 1) }
+'
+
 # A data class prints every member it holds. A part's upload address is its own credential: in the
 # two that hold one, it prints as *.
 for model in UploadPartsInner UploadPartUrlsPartsInner; do
