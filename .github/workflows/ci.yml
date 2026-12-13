@@ -1,0 +1,48 @@
+# The SDK's checks, on each push to main and each pull request, on the oldest Java and Kotlin it
+# takes and the newest long-term Java: openapi-generator 7.17.0 by scripts/install-generator.sh,
+# then scripts/gates.sh, which is the SDK as openapi.json generates it, failing on any drift, then
+# the build, and then the specs. It reads no secret. Each action is pinned by its commit, its
+# version beside it.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        include:
+          - java: '11'
+            kotlin: '2.1.21'
+          - java: '11'
+            kotlin: '2.2.21'
+          - java: '25'
+            kotlin: '2.2.21'
+    env:
+      MAVEN_ARGS: -Dkotlin.version=${{ matrix.kotlin }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Get the generator
+        run: |
+          sh scripts/install-generator.sh "$RUNNER_TEMP/generator"
+          echo "OPENAPI_GENERATOR_JAR=$RUNNER_TEMP/generator/openapi-generator-cli-7.17.0.jar" >> "$GITHUB_ENV"
+      - name: Set the mirror for Maven Central
+        run: sh scripts/use-maven-mirror.sh
+      - name: Run the gate
+        run: sh scripts/gates.sh
+      - name: Run the specs
+        run: sh scripts/test.sh

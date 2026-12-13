@@ -1,0 +1,71 @@
+# The SDK's upload to Maven Central. A release of this repository, once published, starts it, and
+# nothing else does. The check job checks out the release's tag, holds the tag to pom.xml's version,
+# and runs scripts/gates.sh and the specs, reading no secret. Only the upload job, in the
+# maven-central environment, reads the portal's token and the signing key. It signs the files and
+# sends them to the Central Portal, which validates them and holds them: nothing is public until the
+# owner publishes the upload there. Each action is pinned by its commit, its version beside it.
+name: publish
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the tag is pom.xml's version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(grep -m 1 -o '<version>[^<]*</version>' pom.xml | sed -e 's/<[^>]*>//g')
+          if [ "$TAG" != "v$version" ]; then
+            echo "The release's tag, $TAG, isn't v and pom.xml's version, $version." >&2
+            exit 1
+          fi
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Get the generator
+        run: |
+          sh scripts/install-generator.sh "$RUNNER_TEMP/generator"
+          echo "OPENAPI_GENERATOR_JAR=$RUNNER_TEMP/generator/openapi-generator-cli-7.17.0.jar" >> "$GITHUB_ENV"
+      - name: Set the mirror for Maven Central
+        run: sh scripts/use-maven-mirror.sh
+      - name: Run the gate
+        run: sh scripts/gates.sh
+      - name: Run the specs
+        run: sh scripts/test.sh
+
+  upload:
+    needs: check
+    runs-on: ubuntu-24.04
+    environment: maven-central
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '11'
+          server-id: central-portal
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+      - name: Sign and send the files
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+        run: mvn --batch-mode --no-transfer-progress -DskipTests -P publish deploy

@@ -1,0 +1,38 @@
+# openapi-generator 7.17.0's settings for the SDK, which scripts/generate.sh passes it with the
+# document scripts/sdk-document.jq writes. artifactVersion names each release.
+
+# OkHttp, with Kotlin's own JSON reader and suspending calls.
+library: jvm-okhttp4
+serializationLibrary: kotlinx_serialization
+useCoroutines: true
+groupId: com.xiphub
+artifactId: xipdrive-sdk-kotlin
+artifactVersion: 0.1.0
+packageName: com.xiphub.xipdrive.sdk.kotlin
+apiPackage: com.xiphub.xipdrive.sdk.kotlin.api
+modelPackage: com.xiphub.xipdrive.sdk.kotlin.model
+# A request's values are written in capitals: AuditLine.Kind.EVENT.
+enumPropertyNaming: UPPERCASE
+# The public repository builds with Maven.
+omitGradleWrapper: true
+globalProperties:
+  apiTests: 'false'
+  modelTests: 'false'
+  apiDocs: 'false'
+  modelDocs: 'false'
+# Each shape written inside another keeps a type of its own, named for where it is.
+inlineSchemaOptions:
+  SKIP_SCHEMA_REUSE: 'true'
+# Kotlin has an Error of its own: the API's refusal is ApiError.
+modelNameMappings:
+  Error: ApiError
+inlineSchemaNameMappings:
+  Error_error: ApiErrorObject
+  Error_error_details_inner: ApiErrorDetail
+# A value of any JSON type, such as a keyword's, is Kotlin's own JSON value.
+typeMappings:
+  AnyType: JsonElement
+  object: JsonObject
+importMappings:
+  JsonElement: kotlinx.serialization.json.JsonElement
+  JsonObject: kotlinx.serialization.json.JsonObject

@@ -1,0 +1,14 @@
+# What openapi-generator would write that the SDK keeps its own of, or doesn't need.
+README.md
+pom.xml
+.gitignore
+.github/**
+build.gradle
+settings.gradle
+gradle.properties
+gradle/**
+gradlew
+gradlew.bat
+proguard-rules.pro
+docs/**
+src/test/**
