@@ -242,12 +242,12 @@ open class ApiClient(val baseUrl: String, val client: Call.Factory = defaultClie
                 try {
                     Serializer.kotlinxSerializationJson.decodeFromString<T>(bodyContent)
                 } catch (unread: Exception) {
-                    throw kotlinx.serialization.SerializationException("The answer could not be read.")
+                    throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(response.code)
                 }
             }
             mediaType == OctetMediaType -> body.bytes() as? T
             mediaType == TextMediaType -> body.string() as? T
-            else -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            else -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(response.code)
         }
     }
 
@@ -329,19 +329,19 @@ open class ApiClient(val baseUrl: String, val client: Call.Factory = defaultClie
                 )
                 it.isSuccessful -> Success(
                     responseBody<T>(it, accept)
-                        ?: throw kotlinx.serialization.SerializationException("The answer could not be read."),
+                        ?: throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(it.code),
                     it.code,
                     it.headers.toMultimap()
                 )
                 it.isClientError -> ClientError(
                     it.message,
-                    it.body?.string(),
+                    it.body?.string()?.takeIf { body -> com.xiphub.xipdrive.sdk.kotlin.readRefusal(body) != null },
                     it.code,
                     it.headers.toMultimap()
                 )
                 else -> ServerError(
                     it.message,
-                    it.body?.string(),
+                    it.body?.string()?.takeIf { body -> com.xiphub.xipdrive.sdk.kotlin.readRefusal(body) != null },
                     it.code,
                     it.headers.toMultimap()
                 )

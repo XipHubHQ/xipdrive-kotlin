@@ -10,6 +10,7 @@ import com.xiphub.xipdrive.sdk.kotlin.model.ApiError
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.serialization.SerializationException
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
@@ -83,11 +84,7 @@ object XipDrive {
             is ServerException -> (error.response as? ServerError<*>)?.body
             else -> null
         } as? String ?: return null
-        return try {
-            Serializer.kotlinxSerializationJson.decodeFromString(ApiError.serializer(), body)
-        } catch (unread: Exception) {
-            null
-        }
+        return readRefusal(body)
     }
 
     // The one place the API key is kept: inside the function that puts it on a request. No field is
@@ -146,3 +143,19 @@ object XipDrive {
             override fun isOneShot() = true
         }
 }
+
+/**
+ * The answer could not be read: a body that isn't the API's, or a status its document doesn't give.
+ * It holds the status, and nothing else of the answer.
+ */
+class UnreadableAnswer(val statusCode: Int) : SerializationException("The answer could not be read.")
+
+// The API's refusal in a body, read by its schema; none where the body is anything else. An error
+// keeps a body only where this reads it.
+@PublishedApi
+internal fun readRefusal(body: String): ApiError? =
+    try {
+        Serializer.kotlinxSerializationJson.decodeFromString(ApiError.serializer(), body)
+    } catch (unread: Exception) {
+        null
+    }

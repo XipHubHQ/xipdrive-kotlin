@@ -1,6 +1,10 @@
 package com.xiphub.xipdrive.sdk.kotlin
 
 import com.xiphub.xipdrive.sdk.kotlin.api.XipDriveApi
+import com.xiphub.xipdrive.sdk.kotlin.infrastructure.ClientError
+import com.xiphub.xipdrive.sdk.kotlin.infrastructure.ClientException
+import com.xiphub.xipdrive.sdk.kotlin.infrastructure.ServerError
+import com.xiphub.xipdrive.sdk.kotlin.infrastructure.ServerException
 import com.xiphub.xipdrive.sdk.kotlin.model.CompleteFileUpload
 import com.xiphub.xipdrive.sdk.kotlin.model.CompleteFileUploadPartsInner
 import com.xiphub.xipdrive.sdk.kotlin.model.CreateUpload
@@ -197,11 +201,12 @@ class AnswersTest {
             "application/json" to UPLOAD.replace("part-1?", "part 1?"),
         )
         for ((type, body) in unread) {
-            val thrown = assertThrows<SerializationException>(body) {
+            val thrown = assertThrows<UnreadableAnswer>(body) {
                 answered(201, body, type) { it.createFileUpload("open-1", CreateUpload(sizeBytes = 1)) }
             }
 
             assertEquals("The answer could not be read.", thrown.message, body)
+            assertEquals(201, thrown.statusCode, body)
             // Neither the error nor any cause behind it quotes what was answered.
             val said = generateSequence<Throwable>(thrown) { it.cause }.joinToString { it.toString() }
             assertFalse("signature" in said, said)
@@ -209,23 +214,32 @@ class AnswersTest {
     }
 
     @Test
-    fun anErrorStatusKeepsItsBodyOutOfItsMessage() {
-        for (status in listOf(401, 500)) {
-            val thrown = assertThrows<Exception> {
+    fun anErrorThatIsNoRefusalKeepsItsStatusAndNothingOfTheAnswer() {
+        for (status in listOf(401, 502)) {
+            val thrown = assertThrows<RuntimeException> {
                 answered(status, "<html>signature=example</html>", "text/html") { it.getItem(ID) }
             }
+            val (code, body) = when (thrown) {
+                is ClientException -> thrown.statusCode to (thrown.response as? ClientError<*>)?.body
+                is ServerException -> thrown.statusCode to (thrown.response as? ServerError<*>)?.body
+                else -> throw thrown
+            }
+
+            assertEquals(status, code)
+            assertNull(body)
             val said = generateSequence<Throwable>(thrown) { it.cause }.joinToString { it.toString() }
             assertFalse("signature" in said, said)
         }
     }
 
     @Test
-    fun aRedirectThatIsNoDownloadCannotBeRead() {
-        val thrown = assertThrows<SerializationException> {
-            answered(302, "") { it.getItem(ID) }
+    fun aRedirectThatIsNoDownloadCannotBeReadAndKeepsItsStatus() {
+        val thrown = assertThrows<UnreadableAnswer> {
+            answered(307, "") { it.getItem(ID) }
         }
 
         assertEquals("The answer could not be read.", thrown.message)
+        assertEquals(307, thrown.statusCode)
     }
 
     private companion object {

@@ -83,7 +83,8 @@ rewrite "$sources/infrastructure/Serializer.kt" '
 # empty or null, came back as a success with no data, and one of a type the client doesn't read, such
 # as a page of HTML, as another error: each is the same error. The audit trail's JSON lines are
 # answered as they came, an empty range as an empty string, where the generator would read them as
-# one JSON value. The generator's notes to itself go too.
+# one JSON value. A refused call's error keeps the body only where it reads as the API's refusal.
+# The generator's notes to itself go too.
 rewrite "$sources/infrastructure/ApiClient.kt" '
   /^        val apiKey(Prefix)?: MutableMap<String, String> = mutableMapOf\(\)$/ { cut++; next }
   /^        var (username|password|accessToken): String\? = null$/ { cut++; next }
@@ -96,24 +97,29 @@ rewrite "$sources/infrastructure/ApiClient.kt" '
     print "                try {"
     print "                    Serializer.kotlinxSerializationJson.decodeFromString<T>(bodyContent)"
     print "                } catch (unread: Exception) {"
-    print "                    throw kotlinx.serialization.SerializationException(\"The answer could not be read.\")"
+    print "                    throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(response.code)"
     print "                }"
     wrapped++
     next
   }
   /^                    responseBody\(it, accept\),$/ {
     print "                    responseBody<T>(it, accept)"
-    print "                        ?: throw kotlinx.serialization.SerializationException(\"The answer could not be read.\"),"
+    print "                        ?: throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(it.code),"
     held++
     next
   }
   /^            else ->  throw UnsupportedOperationException\("responseBody currently only supports / {
-    print "            else -> throw kotlinx.serialization.SerializationException(\"The answer could not be read.\")"
+    print "            else -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(response.code)"
     other++
     next
   }
+  /^                    it\.body\?\.string\(\),$/ {
+    print "                    it.body?.string()?.takeIf { body -> com.xiphub.xipdrive.sdk.kotlin.readRefusal(body) != null },"
+    refused++
+    next
+  }
   { print }
-  END { exit !(cut == 5 && notes == 3 && lines == 1 && wrapped == 1 && held == 1 && other == 1) }
+  END { exit !(cut == 5 && notes == 3 && lines == 1 && wrapped == 1 && held == 1 && other == 1 && refused == 2) }
 '
 
 # A download's 302 is its answer: the signed address in Location. An answer that is anything else,
@@ -124,7 +130,7 @@ rewrite "$sources/api/XipDriveApi.kt" -v address="$address" '
   $0 == "     * @return java.net.URI" { print "     * @return " address; described++; next }
   /^    suspend fun getFileContent\(/ { download = 1 }
   download && /^            ResponseType\.Success -> \(localVarResponse as Success<\*>\)\.data as java\.net\.URI$/ {
-    print "            ResponseType.Success -> throw kotlinx.serialization.SerializationException(\"The answer could not be read.\")"
+    print "            ResponseType.Success -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)"
     succeeded++
     next
   }
@@ -132,7 +138,7 @@ rewrite "$sources/api/XipDriveApi.kt" -v address="$address" '
     print "            ResponseType.Redirection -> localVarResponse.headers[\"location\"]?.singleOrNull()"
     print "                ?.takeIf { localVarResponse.statusCode == 302 }"
     print "                ?.let { runCatching { java.net.URI.create(it) }.getOrNull() }"
-    print "                ?: throw kotlinx.serialization.SerializationException(\"The answer could not be read.\")"
+    print "                ?: throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)"
     redirected++
     download = 0
     next
@@ -143,11 +149,11 @@ rewrite "$sources/api/XipDriveApi.kt" -v address="$address" '
 
 # An error status's message holds its status alone, never its body, which an app's log would keep:
 # XipDrive.refusal reads the API's refusal from the exception's response. A 1xx, or a 3xx that is no
-# download, can't be read.
+# download, can't be read, and its error keeps the status.
 rewrite "$sources/api/XipDriveApi.kt" '
   /throw ServerException[(]"Server error : / { held += sub(/ [$][{]localVarError[.]body[}]"/, "\""); server++ }
   /^            ResponseType[.](Informational|Redirection) -> throw UnsupportedOperationException[(]/ {
-    sub(/throw UnsupportedOperationException[(].*$/, "throw kotlinx.serialization.SerializationException(\"The answer could not be read.\")")
+    sub(/throw UnsupportedOperationException[(].*$/, "throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)")
     unread++
   }
   { print }

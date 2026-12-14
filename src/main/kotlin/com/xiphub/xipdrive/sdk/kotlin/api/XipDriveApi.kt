@@ -93,8 +93,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Item
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -174,8 +174,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Publication
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -254,8 +254,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Upload
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -332,8 +332,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Upload
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -408,8 +408,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AuditPublicKey
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -480,8 +480,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AutofillImport
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -555,8 +555,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Event
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -645,12 +645,12 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
         val localVarResponse = getFileContentWithHttpInfo(fileId = fileId, acknowledgeUnscannable = acknowledgeUnscannable)
 
         return@withContext when (localVarResponse.responseType) {
-            ResponseType.Success -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Success -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.Redirection -> localVarResponse.headers["location"]?.singleOrNull()
                 ?.takeIf { localVarResponse.statusCode == 302 }
                 ?.let { runCatching { java.net.URI.create(it) }.getOrNull() }
-                ?: throw kotlinx.serialization.SerializationException("The answer could not be read.")
+                ?: throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -729,8 +729,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as FileKeywords
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -802,8 +802,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Import
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -875,8 +875,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Item
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -948,8 +948,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Publication
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1021,8 +1021,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Space
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1096,8 +1096,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AutofillImport
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1176,8 +1176,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Import
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1254,8 +1254,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1339,8 +1339,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AutofillSets
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1429,8 +1429,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DocTypes
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1539,8 +1539,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Events
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1645,8 +1645,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Items
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1737,8 +1737,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Keywords
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1828,8 +1828,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Items
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -1920,8 +1920,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as Event
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -2001,8 +2001,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as FileKeywords
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -2082,8 +2082,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as FileKeywords
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -2163,8 +2163,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UploadPartUrls
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
@@ -2244,8 +2244,8 @@ class XipDriveApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
         return@withContext when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UploadPartUrls
-            ResponseType.Informational -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
-            ResponseType.Redirection -> throw kotlinx.serialization.SerializationException("The answer could not be read.")
+            ResponseType.Informational -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
+            ResponseType.Redirection -> throw com.xiphub.xipdrive.sdk.kotlin.UnreadableAnswer(localVarResponse.statusCode)
             ResponseType.ClientError -> {
                 val localVarError = localVarResponse as ClientError<*>
                 throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
