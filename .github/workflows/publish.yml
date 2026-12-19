@@ -1,9 +1,11 @@
 # The SDK's upload to Maven Central. A release of this repository, once published, starts it, and
-# nothing else does. The check job checks out the release's tag, holds the tag to pom.xml's version,
-# and runs scripts/gates.sh and the specs, reading no secret. Only the upload job, in the
-# maven-central environment, reads the portal's token and the signing key. It signs the files and
-# sends them to the Central Portal, which validates them and holds them: nothing is public until the
-# owner publishes the upload there. Each action is pinned by its commit, its version beside it.
+# nothing else does. The check job checks out the release's tag, holds the tag to pom.xml's version
+# and the tag's commit to main's history, and runs scripts/gates.sh and the specs, reading no
+# secret. Only the upload job, in the maven-central environment, reads the portal's token and the
+# signing key, and only after it has checked that its checkout is the commit the check job read. It
+# signs the files and sends them to the Central Portal, which validates them and holds them:
+# nothing is public until the owner publishes the upload there. Each action is pinned by its
+# commit, its version beside it.
 name: publish
 
 on:
@@ -20,14 +22,23 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Check that the tag is pom.xml's version
+      - name: Check the tag, and that its commit is on main
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           version=$(grep -m 1 -o '<version>[^<]*</version>' pom.xml | sed -e 's/<[^>]*>//g')
           if [ "$TAG" != "v$version" ]; then
             echo "The release's tag, $TAG, isn't v and pom.xml's version, $version." >&2
+            exit 1
+          fi
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "The checkout isn't the release's commit, $GITHUB_SHA." >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "The release's commit, $GITHUB_SHA, isn't on main." >&2
             exit 1
           fi
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -55,6 +66,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check that the checkout is the commit the check read
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "The checkout isn't the release's commit, $GITHUB_SHA." >&2
+            exit 1
+          fi
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
